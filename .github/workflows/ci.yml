@@ -1,0 +1,22 @@
+name: Basic CI
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (fetch main + full history)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Show branches (debug)
+        run: |
+          echo "ref_name=${GITHUB_REF_NAME}"
+          git branch -a
+          git rev-parse main
+          git log -1 --oneline
